@@ -1,0 +1,93 @@
+<div class="section-header">
+    <h1>#️⃣ MD5 Hash Algorithm</h1>
+    <p>Message Digest Algorithm 5 — 128-bit Hash</p>
+</div>
+
+<a href="/ex4" class="back-btn">← Back to Ex4</a>
+
+<div class="info-box">
+    <h4>MD5 Overview:</h4>
+    <p><strong>Input:</strong> Any string message</p>
+    <p><strong>Output:</strong> 32-character hexadecimal digest (128-bit)</p>
+    <p><strong>Process:</strong> Pad → Chunk into 512-bit blocks → 64 rounds per block → Final digest</p>
+</div>
+
+<div class="cipher-container" style="display:flex; justify-content:center; margin-top: 30px;">
+    <div class="card" style="width: 500px;">
+        <h2>#️⃣ Generate MD5 Hash</h2>
+        <form method="post">
+            <input name="message" placeholder="Enter your message..." required value="{{ message if message else '' }}">
+            <button type="submit">🔒 Compute MD5</button>
+        </form>
+    </div>
+</div>
+
+{% if error %}
+<div class="error-box">
+    <h3>⚠️ Error</h3>
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% if result %}
+<div class="result-box">
+    <h3>#️⃣ MD5 Digest</h3>
+    <p style="margin-top: 8px;"><strong>Message:</strong> {{ message }}</p>
+    <p style="font-family: monospace; font-size: 1.2rem; margin-top: 10px; color: #059669; word-break: break-all;">
+        {{ result }}
+    </p>
+    <p style="margin-top: 8px; color: #6b7280; font-size: 0.9rem;">128-bit hash — 32 hex characters</p>
+</div>
+
+<h3 style="text-align: center; margin: 30px 0 15px; color: #059669;">📊 Processing Steps</h3>
+<div class="block-section">
+    <table class="crypto-table">
+        <tr>
+            <th>Phase</th>
+            <th>Detail</th>
+            <th>Value</th>
+        </tr>
+        {% for step in steps %}
+        <tr>
+            <td>{{ step.phase }}</td>
+            <td>{{ step.detail }}</td>
+            <td style="font-family: monospace; word-break: break-all;">{{ step.value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+<div class="formula-box" style="margin-top: 40px;">
+    <h4 style="color: #059669; margin-bottom: 15px;">📐 MD5 Round Functions</h4>
+    <div class="formula-grid">
+        <div class="formula-item">
+            <h5>Round 1 (F)</h5>
+            <code>F(B,C,D) = (B & C) | (~B & D)</code>
+            <p>g = i</p>
+        </div>
+        <div class="formula-item">
+            <h5>Round 2 (G)</h5>
+            <code>G(B,C,D) = (D & B) | (~D & C)</code>
+            <p>g = (5i + 1) mod 16</p>
+        </div>
+        <div class="formula-item">
+            <h5>Round 3 (H)</h5>
+            <code>H(B,C,D) = B ^ C ^ D</code>
+            <p>g = (3i + 5) mod 16</p>
+        </div>
+        <div class="formula-item">
+            <h5>Round 4 (I)</h5>
+            <code>I(B,C,D) = C ^ (B | ~D)</code>
+            <p>g = (7i) mod 16</p>
+        </div>
+    </div>
+</div>
+
+<div class="example-card" style="margin-top: 30px;">
+    <h4 style="color: #059669; margin-bottom: 10px;">💡 Initial Hash Values</h4>
+    <p style="font-family: monospace;">A = 0x67452301</p>
+    <p style="font-family: monospace;">B = 0xEFCDAB89</p>
+    <p style="font-family: monospace;">C = 0x98BADCFE</p>
+    <p style="font-family: monospace;">D = 0x10325476</p>
+</div>

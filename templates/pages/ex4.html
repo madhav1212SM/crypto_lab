@@ -1,0 +1,48 @@
+<div class="section-header">
+    <h1>📕 Exercise 4: MD5 Hashing</h1>
+    <p>Message Digest Algorithm 5</p>
+</div>
+
+<div class="home-container">
+    <a href="/md5" class="home-card">
+        <h2>#️⃣ MD5 Hash</h2>
+        <p>Generate MD5 hash digest from any input message with step-by-step breakdown.</p>
+        <span>Open →</span>
+    </a>
+</div>
+
+<div class="info-box" style="margin-top: 40px;">
+    <h4>📚 About MD5</h4>
+    <p><strong>MD5</strong> (Message Digest Algorithm 5) is a widely used cryptographic hash function that produces a 128-bit (16-byte) hash value, typically expressed as a 32-character hexadecimal number.</p>
+    <p style="margin-top: 15px;"><strong>Key Properties:</strong></p>
+    <p>• <strong>Fixed Output:</strong> Always produces a 128-bit digest regardless of input size</p>
+    <p>• <strong>Deterministic:</strong> Same input always gives the same hash</p>
+    <p>• <strong>One-Way:</strong> Cannot reverse the hash to get original input</p>
+    <p>• <strong>Avalanche Effect:</strong> Small input change drastically changes the output</p>
+</div>
+
+<div class="formula-box" style="margin-top: 30px;">
+    <h4 style="color: #059669; margin-bottom: 15px;">📐 MD5 Algorithm Steps</h4>
+    <div class="rsa-steps-visual">
+        <div class="rsa-step">
+            <div class="step-number">1</div>
+            <div class="step-content"><h5>Pad Message</h5><p>Append 0x80, then zeros until length ≡ 448 (mod 512)</p></div>
+        </div>
+        <div class="rsa-step">
+            <div class="step-number">2</div>
+            <div class="step-content"><h5>Append Length</h5><p>Append original bit length as 64-bit little-endian</p></div>
+        </div>
+        <div class="rsa-step">
+            <div class="step-number">3</div>
+            <div class="step-content"><h5>Init Buffers</h5><p>Set A, B, C, D to fixed initial values</p></div>
+        </div>
+        <div class="rsa-step">
+            <div class="step-number">4</div>
+            <div class="step-content"><h5>Process Chunks</h5><p>Process each 512-bit block through 64 rounds</p></div>
+        </div>
+        <div class="rsa-step">
+            <div class="step-number">5</div>
+            <div class="step-content"><h5>Output Digest</h5><p>Concatenate A, B, C, D as 128-bit hash</p></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="section-header">
+    <h1>🔑 Vigenere Cipher</h1>
+    <p>Polyalphabetic Substitution Cipher</p>
+</div>
+
+<a href="/ex1" class="back-btn">← Back to Ex1</a>
+
+<div class="cipher-container">
+    <div class="card">
+        <h2>🔒 Encrypt</h2>
+        <form method="post">
+            <input type="hidden" name="mode" value="enc">
+            <label class="input-label">Plaintext</label>
+            <input name="text" placeholder="Enter text to encrypt (letters only)" required>
+            <label class="input-label">Key</label>
+            <input name="key" placeholder="Enter keyword (letters only, e.g. KEY)" required>
+            <button type="submit">🔒 Encrypt Message</button>
+        </form>
+    </div>
+    
+    <div class="card">
+        <h2>🔓 Decrypt</h2>
+        <form method="post">
+            <input type="hidden" name="mode" value="dec">
+            <label class="input-label">Ciphertext</label>
+            <input name="text" placeholder="Enter ciphertext to decrypt (letters only)" required>
+            <label class="input-label">Key</label>
+            <input name="key" placeholder="Enter keyword (letters only, e.g. KEY)" required>
+            <button type="submit">🔓 Decrypt Message</button>
+        </form>
+    </div>
+</div>
+
+{% if error %}
+<div class="error-box">
+    <h3>⚠️ Error</h3>
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% if result %}
+<div class="result-box">
+    <h3>{{ "🔒 Encrypted Output" if mode == "enc" else "🔓 Decrypted Output" }}</h3>
+    <p class="output-value">{{ result }}</p>
+</div>
+
+<h3 style="text-align:center; margin-top:30px; color:#38bdf8;">📊 Step-by-Step Calculation</h3>
+<table class="crypto-table">
+    <tr>
+        <th>#</th>
+        {% for s in steps %}<td>{{ loop.index }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>{{ "P" if mode == "enc" else "C" }}</th>
+        {% for s in steps %}<td>{{ s.p if mode == "enc" else s.c }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>Value</th>
+        {% for s in steps %}<td>{{ s.pval if mode == "enc" else s.cval }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>K</th>
+        {% for s in steps %}<td>{{ s.k }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>K Value</th>
+        {% for s in steps %}<td>{{ s.kval }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>{{ "C" if mode == "enc" else "P" }}</th>
+        {% for s in steps %}<td>{{ s.c if mode == "enc" else s.p }}</td>{% endfor %}
+    </tr>
+    <tr>
+        <th>Result</th>
+        {% for s in steps %}<td>{{ s.cval if mode == "enc" else s.pval }}</td>{% endfor %}
+    </tr>
+</table>
+
+<div class="info-box">
+    <p><strong>Formula:</strong> 
+        {% if mode == "enc" %}
+        C = (P + K) mod 26
+        {% else %}
+        P = (C - K) mod 26
+        {% endif %}
+    </p>
+</div>
+{% endif %}
